@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio Odontológico - Tu Sonrisa, Nuestra Prioridad</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Matter.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #007bff;
+            --secondary: #17a2b8;
+            /* Cyan suave */
+            --accent: #ffc107;
+            /* Gold for stars */
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --dark-text: #343a40;
+            --text-muted: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .btn {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark-text);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+            pointer-events: none;
+            /* Let clicks pass through to canvas (mostly) */
+        }
+
+        .hero-content>* {
+            pointer-events: auto;
+            /* Re-enable clicks on text/buttons */
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Services Section */
+        #services {
+            padding: 5rem 5%;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border: 1px solid #f1f1f1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Social Proof */
+        #reviews {
+            padding: 5rem 5%;
+            background-color: var(--light-gray);
+            text-align: center;
+        }
+
+        .review-card {
+            background: var(--white);
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-direction: column;
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--dark-text);
+        }
+
+        .google-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Location */
+        #location {
+            padding: 5rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: center;
+        }
+
+        .map-container {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .location-info {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+        }
+
+        .info-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .info-item p {
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .floating-cta:hover {
+            transform: scale(1.1);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Demo Badge */
+        .demo-badge {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ffc107;
+            color: #333;
+            padding: 5px 15px;
+            font-weight: 800;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            z-index: 2000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+                clip-path: circle(0px at 100% 0px);
+                transition: clip-path 0.5s ease-out;
+            }
+
+            .nav-links.active {
+                clip-path: circle(1200px at 100% 0px);
+            }
+
+            .nav-links a {
+                margin: 1rem 0;
+                font-size: 1.2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            #hero {
+                height: 100vh;
+                /* Keep full height */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="demo-badge">ESTO ES UN DEMO</div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-tooth"></i>
+            Dra. Gomez Elizabeth
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <div class="nav-links">
+            <a href="#hero">Inicio</a>
+            <a href="#services">Servicios</a>
+            <a href="#gallery">Galería</a>
+            <a href="#reviews">Reseñas</a>
+            <a href="#location" class="btn btn-primary">Turnos</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">Tu Sonrisa, <br> <span>Nuestra Pasión</span></h1>
+            <p class="hero-subtitle">Odontología, Implantes y Ortodoncia en el corazón de CABA. Atención profesional con
+                más de 130 reseñas 5 estrellas.</p>
+            <a href="#location" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Reservar
+                Turno</a>
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.7; pointer-events: none;">(Interactúa con los
+                elementos flotantes)</p>
+        </div>
+    </section>
+
+    <!-- Service Info / Amenities Bar -->
+    <section id="amenities" style="padding: 5rem 5%; background-color: var(--white);">
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto;">
+            <div
+                style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center; border: 1px solid #f0f0f0; transition: transform 0.3s;">
+                <div
+                    style="background: rgba(0, 123, 255, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--primary); font-size: 1.5rem;">
+                    <i class="fa-solid fa-credit-card"></i>
+                </div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Pagos Flexibles</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Aceptamos tarjetas de Débito, Crédito y todas
+                    las billeteras virtuales con NFC.</p>
+            </div>
+
+            <div
+                style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center; border: 1px solid #f0f0f0; transition: transform 0.3s;">
+                <div
+                    style="background: rgba(0, 123, 255, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--primary); font-size: 1.5rem;">
+                    <i class="fa-solid fa-notes-medical"></i>
+                </div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Instalaciones Modernas</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Contamos con sanitarios impecables y sala de
+                    espera confortable para tu comodidad.</p>
+            </div>
+
+            <div
+                style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: center; border: 1px solid #f0f0f0; transition: transform 0.3s;">
+                <div
+                    style="background: rgba(0, 123, 255, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--primary); font-size: 1.5rem;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Atención con Turno</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Respetamos tu tiempo. Recomendamos agendar cita
+                    previa para una mejor experiencia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-wand-magic-sparkles service-icon"></i>
+                <h3>Implantes Dentales</h3>
+                <p>Recuperá tu sonrisa completa con implantes de alta calidad y materiales biocompatibles.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-teeth-open service-icon"></i>
+                <h3>Ortodoncia</h3>
+                <p>Tratamientos para alinear tu sonrisa y mejorar tu salud bucal. Opciones estéticas y tradicionales.
+                </p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-tooth service-icon"></i>
+                <h3>Odontología General</h3>
+                <p>Limpiezas, arreglos y cuidado integral para mantener tus dientes sanos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" style="padding: 5rem 5%; background-color: var(--light-gray); text-align: center;">
+        <h2 class="section-title">Nuestras Instalaciones y Trabajos</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            <!-- Placeholders for gallery -->
+            <div
+                style="height: 250px; background-color: #ddd; border-radius: 15px; overflow: hidden; position: relative;">
+                <img src="" alt="Consultorio Moderno" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div
+                style="height: 250px; background-color: #ddd; border-radius: 15px; overflow: hidden; position: relative;">
+                <img src="" alt="Atención al Paciente" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div
+                style="height: 250px; background-color: #ddd; border-radius: 15px; overflow: hidden; position: relative;">
+                <img src="" alt="Equipo Dental" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div
+                style="height: 250px; background-color: #ddd; border-radius: 15px; overflow: hidden; position: relative;">
+                <img src="" alt="Sonrisa Sana" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <h2 class="section-title">Lo que dicen nuestros pacientes</h2>
+
+        <!-- Google Rating Badge -->
+        <div
+            style="display: inline-block; background: white; padding: 10px 30px; border-radius: 50px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 3rem;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google"
+                    width="30">
+                <div style="text-align: left;">
+                    <div style="font-weight: 800; font-size: 1.2rem; color: var(--dark-text);">4.9 <span
+                            style="font-size: 0.9rem; color: var(--text-muted); font-weight: 400;">/ 5.0</span></div>
+                    <div style="font-size: 0.9rem; color: var(--accent);">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <span style="color: var(--text-muted); margin-left: 5px;">(136 reseñas)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-container" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;">
+            <div class="review-card" style="flex: 1; min-width: 300px;">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">"Gracias Eli por devolverme la sonrisa!😁😁
+                    Quiero agradecer de corazón a la doctora Elizabeth (Eli, como le digo con cariño) y a todo su
+                    equipo, que son unas divinas. Desde el primer momento me hicieron sentir super cómoda, contenida y
+                    en manos de verdaderas profesionales. "</p>
+                <div class="google-badge">
+                    Yokko Berh
+                </div>
+            </div>
+            <div class="review-card" style="flex: 1; min-width: 300px;">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">"Quiero destacar el excelente tratamiento de ortodoncia que recibí en el
+                    consultorio odontológico de la Doctora Elizabeth Gómez y la colaboración de la Dra. Gabriela. Desde
+                    el primer día me sentí en las mejores manos"</p>
+                <div class="google-badge">
+                    Ana Lopez
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <a href="https://www.google.com/maps/place/Odontolog%C3%ADa+Implantes+y+Ortodoncia+Dra.+Gomez+Elizabeth/@-34.6032473,-58.3742216,13z/data=!4m12!1m2!2m1!1sdentistas+en+CABA,+Ciudad+Aut%C3%B3noma+de+Buenos+Aires!3m8!1s0x95bccb5b51229b0d:0xd14ad790986d675f!8m2!3d-34.6031249!4d-58.3742354!9m1!1b1!15sCjNkZW50aXN0YXMgZW4gQ0FCQSwgQ2l1ZGFkIEF1dMOzbm9tYSBkZSBCdWVub3MgQWlyZXNaNCIyZGVudGlzdGFzIGVuIGNhYmEgY2l1ZGFkIGF1dMOzbm9tYSBkZSBidWVub3MgYWlyZXOSAQdkZW50aXN0mgEkQ2hkRFNVaE5NRzluUzBWSlEwRm5TVVJtY0dGcVpXcG5SUkFC4AEA-gEECAAQQA!16s%2Fg%2F11vll678qj?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Ver todas
+                las reseñas en Google Maps</a>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location">
+        <div class="location-info">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">Vení a visitarnos</h2>
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"
+                    style="color: var(--primary); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <h4>Dirección</h4>
+                <p>Av. Corrientes 525, C1043<br>Ciudad Autónoma de Buenos Aires</p>
+            </div>
+            <div class="info-item">
+                <i class="fa-regular fa-clock"
+                    style="color: var(--primary); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <h4>Horarios de Atención</h4>
+                <p>
+                    <strong>Lunes a Viernes:</strong> 9:00 - 22:00<br>
+                    <strong>Sábados y Domingos:</strong> 9:00 - 22:00
+                </p>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-phone" style="color: var(--primary); font-size: 1.5rem; margin-bottom: 10px;"></i>
+                <h4>Turnos y Consultas</h4>
+                <p>Tel: 011 7009-4738<br><span style="font-size: 0.9em; color: var(--text-muted);">Aceptamos Tarjetas de
+                        Crédito, Débito y NFC</span></p>
+                <a href="https://wa.me/541170094738" target="_blank"
+                    style="display: inline-block; margin-top: 15px; background-color: #25D366; color: white; padding: 10px 20px; border-radius: 50px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); transition: transform 0.2s;">
+                    <i class="fa-brands fa-whatsapp" style="margin-right: 8px;"></i> Agendar Turno
+                </a>
+            </div>
+        </div>
+        <div class="map-container">
+            <!-- Embedding Google Maps for Av. Corrientes 525 -->
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.9934789547513!2d-58.37651068477033!3d-34.60431898045934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccace534927d3%3A0xc3f9827056250787!2sAv.%20Corrientes%20525%2C%20C1043%20Cdad.%20Aut%C3%B3noma%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1688000100000!5m2!1ses!2sar"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Dra. Gomez Elizabeth. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Floating CTA -->
+    <a href="https://wa.me/541170094738" class="floating-cta" target="_blank" title="Chat en WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Physics Engine Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const Engine = Matter.Engine,
+                Render = Matter.Render,
+                Runner = Matter.Runner,
+                Bodies = Matter.Bodies,
+                Composite = Matter.Composite,
+                MouseConstraint = Matter.MouseConstraint,
+                Mouse = Matter.Mouse,
+                World = Matter.World,
+                Common = Matter.Common;
+
+            // Create engine
+            const engine = Engine.create();
+            const world = engine.world;
+
+            // Create renderer
+            const container = document.getElementById('hero');
+            const canvas = document.getElementById('hero-canvas');
+
+            const render = Render.create({
+                canvas: canvas,
+                engine: engine,
+                options: {
+                    width: container.clientWidth,
+                    height: container.clientHeight,
+                    background: 'transparent',
+                    wireframes: false,
+                    showAngleIndicator: false
+                }
+            });
+
+            // Boundaries
+            const wallThickness = 60;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            const ground = Bodies.rectangle(width / 2, height + wallThickness / 2 - 10, width, wallThickness, { isStatic: true, render: { visible: false } });
+            const leftWall = Bodies.rectangle(0 - wallThickness / 2, height / 2, wallThickness, height * 2, { isStatic: true, render: { visible: false } });
+            const rightWall = Bodies.rectangle(width + wallThickness / 2, height / 2, wallThickness, height * 2, { isStatic: true, render: { visible: false } });
+
+            // Add boundaries
+            Composite.add(world, [ground, leftWall, rightWall]);
+
+            // Create "Medical" Objects
+            const objects = [];
+            const colors = ['#007bff', '#17a2b8', '#ffffff'];
+
+            // Helper to create random bodies
+            function createRandomBody(x, y) {
+                const size = Common.random(30, 60);
+                const color = Common.choose(colors);
+                const type = Common.choose(['circle', 'rectangle', 'polygon']);
+
+                let body;
+                if (type === 'circle') {
+                    body = Bodies.circle(x, y, size / 2, {
+                        render: { fillStyle: color, strokeStyle: '#e0e0e0', lineWidth: 1 },
+                        restitution: 0.9
+                    });
+                } else if (type === 'rectangle') {
+                    body = Bodies.rectangle(x, y, size, size, {
+                        render: { fillStyle: color, strokeStyle: '#e0e0e0', lineWidth: 1 },
+                        restitution: 0.9,
+                        chamfer: { radius: 10 }
+                    });
+                } else {
+                    body = Bodies.polygon(x, y, 5, size / 2, {
+                        render: { fillStyle: color, strokeStyle: '#e0e0e0', lineWidth: 1 },
+                        restitution: 0.9
+                    });
+                }
+                return body;
+            }
+
+            // Spawn objects
+            for (let i = 0; i < 25; i++) {
+                const x = Common.random(50, width - 50);
+                const y = Common.random(-500, -50); // Start above the screen
+                objects.push(createRandomBody(x, y));
+            }
+
+            Composite.add(world, objects);
+
+            // Add mouse control
+            const mouse = Mouse.create(render.canvas);
+            const mouseConstraint = MouseConstraint.create(engine, {
+                mouse: mouse,
+                constraint: {
+                    stiffness: 0.2,
+                    render: {
+                        visible: false
+                    }
+                }
+            });
+
+            Composite.add(world, mouseConstraint);
+
+            // Keep the mouse in sync with rendering
+            render.mouse = mouse;
+
+            // Adjust on resize
+            window.addEventListener('resize', () => {
+                const newWidth = container.clientWidth;
+                const newHeight = container.clientHeight;
+
+                render.canvas.width = newWidth;
+                render.canvas.height = newHeight;
+
+                // Reposition boundaries
+                Matter.Body.setPosition(ground, { x: newWidth / 2, y: newHeight + wallThickness / 2 - 10 });
+                Matter.Body.setPosition(rightWall, { x: newWidth + wallThickness / 2, y: newHeight / 2 });
+                // Left wall stays at 0
+            });
+
+            // Run collision events (optional, maybe sound or color change? keeping simple for now)
+
+            // Start the engine
+            Render.run(render);
+            // Create runner
+            const runner = Runner.create();
+            Runner.run(runner, engine);
+
+            // Mobile Menu Logic
+            const menuToggle = document.getElementById('mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close menu when clicking a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
